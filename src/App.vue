@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import Nav from './components/Nav.vue'
+import Toast from './components/Toast.vue'
 import { usePersistCart } from './composables/usePersistCart'
 import { useCartStore } from './store/cart'
 import { useProductStore } from './store/products'
@@ -20,6 +21,7 @@ const count = computed(() => cartStore.count)
     <div class="bg-base-100 text-base-content min-h-screen drawer-content">
       <Nav />
       <router-view />
+      <Toast />
     </div>
     <div class="drawer-side">
       <label for="drawer-input" class="drawer-overlay" />
