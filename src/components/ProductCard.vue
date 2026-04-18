@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useCartStore } from '@/store/cart'
+import { useToastStore } from '@/store/toast'
 import type { Product } from '@/store/products'
 import { toCurrency } from '@/shared/utils'
 
@@ -8,6 +9,12 @@ defineProps<{
 }>()
 
 const cartStore = useCartStore()
+const toastStore = useToastStore()
+
+const handleAddToCart = (productId: number) => {
+  cartStore.add(productId)
+  toastStore.add('已添加到购物车', 1500)
+}
 </script>
 
 <template>
@@ -27,7 +34,7 @@ const cartStore = useCartStore()
       </h2>
       <p>{{ toCurrency(product.price) }}</p>
       <div class="justify-end card-actions">
-        <button class="btn btn-primary" @click="cartStore.add(product.id)">
+        <button class="btn btn-primary" @click="handleAddToCart(product.id)">
           Add to Cart
         </button>
       </div>
