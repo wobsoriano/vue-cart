@@ -10,6 +10,8 @@ const cartStore = useCartStore()
 const productStore = useProductStore()
 
 const formattedCart = computed(() => cartStore.formattedCart)
+const isAllSelected = computed(() => cartStore.isAllSelected)
+const selectedTotal = computed(() => cartStore.selectedTotal)
 </script>
 
 <template>
@@ -23,13 +25,24 @@ const formattedCart = computed(() => cartStore.formattedCart)
       </h1>
     </div>
     <div v-else class="space-y-4">
+      <div class="flex items-center justify-between p-4 card bordered">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input
+            type="checkbox"
+            class="checkbox checkbox-primary"
+            :checked="isAllSelected"
+            @change="cartStore.toggleAllSelection"
+          >
+          <span class="font-medium">Select All</span>
+        </label>
+      </div>
       <CartCard
         v-for="(cartProduct, index) in formattedCart"
         :key="index"
         :cart-product="cartProduct"
       />
       <div class="text-right text-2xl md:text-4xl">
-        Total: {{ toCurrency(cartStore.total) }}
+        Total (Selected): {{ toCurrency(selectedTotal) }}
       </div>
     </div>
   </div>

@@ -9,6 +9,7 @@ export interface Purchase {
 
 interface CartState {
   contents: Record<string, Purchase>
+  selectedProductIds: Set<number>
 }
 
 export interface CartPreview {
@@ -24,6 +25,7 @@ export const useCartStore = defineStore({
 
   state: (): CartState => ({
     contents: JSON.parse(localStorage.getItem(CART_STORAGE) as string) ?? {},
+    selectedProductIds: new Set(),
   }),
 
   getters: {
@@ -38,6 +40,24 @@ export const useCartStore = defineStore({
       return Object.keys(this.contents).reduce((acc, id) => {
         return acc + products.items[id].price * this.contents[id].quantity
       }, 0)
+    },
+
+    selectedTotal(): number {
+      const products = useProductStore()
+      return Object.keys(this.contents).reduce((acc, id) => {
+        const productId = Number(id)
+        if (this.selectedProductIds.has(productId)) {
+          return acc + products.items[productId].price * this.contents[productId].quantity
+        }
+        return acc
+      }, 0)
+    },
+
+    isAllSelected(): boolean {
+      const productIds = Object.keys(this.contents).map(Number)
+      if (productIds.length === 0)
+        return false
+      return productIds.every(id => this.selectedProductIds.has(id))
     },
 
     formattedCart(): CartPreview[] {
@@ -78,8 +98,27 @@ export const useCartStore = defineStore({
 
       this.contents[productId].quantity -= 1
 
-      if (this.contents[productId].quantity === 0)
+      if (this.contents[productId].quantity === 0) {
         delete this.contents[productId]
+        this.selectedProductIds.delete(productId)
+      }
+    },
+    toggleSelection(productId: number) {
+      if (this.selectedProductIds.has(productId)) {
+        this.selectedProductIds.delete(productId)
+      }
+      else {
+        this.selectedProductIds.add(productId)
+      }
+    },
+    toggleAllSelection() {
+      const productIds = Object.keys(this.contents).map(Number)
+      if (this.isAllSelected) {
+        this.selectedProductIds.clear()
+      }
+      else {
+        productIds.forEach(id => this.selectedProductIds.add(id))
+      }
     },
   },
 })
