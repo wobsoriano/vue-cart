@@ -2,16 +2,27 @@
 import { useCartStore } from '@/store/cart'
 import type { CartPreview } from '@/store/cart'
 import { toCurrency } from '@/shared/utils'
+import { computed } from 'vue'
 
-defineProps<{
+const props = defineProps<{
   cartProduct: CartPreview
 }>()
 
 const cartStore = useCartStore()
+
+const isSelected = computed(() => cartStore.selectedProductIds.has(props.cartProduct.id))
 </script>
 
 <template>
   <div class="card md:card-side bordered">
+    <div class="flex items-center p-4">
+      <input
+        type="checkbox"
+        class="checkbox checkbox-primary"
+        :checked="isSelected"
+        @change="cartStore.toggleSelection(cartProduct.id)"
+      >
+    </div>
     <figure class="p-8">
       <img
         :src="cartProduct.image"
