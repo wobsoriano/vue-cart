@@ -1,21 +1,33 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { useCartStore } from '@/store/cart'
 import { useProductStore } from '@/store/products'
 import type { Product } from '@/store/products'
 import { toCurrency } from '@/shared/utils'
+import { useRecentViewed } from '@/composables/useRecentViewed'
 
 import CartCardSkeleton from '@/components/CartCardSkeleton.vue'
 
 const cartStore = useCartStore()
 const productStore = useProductStore()
+const { addToRecentViewed } = useRecentViewed()
 
 const route = useRoute()
 
 const product = computed<Product>(
   () => productStore.items[route.params.productId as string],
+)
+
+watch(
+  () => product.value,
+  (newProduct) => {
+    if (newProduct) {
+      addToRecentViewed(newProduct.id)
+    }
+  },
+  { immediate: true }
 )
 </script>
 
