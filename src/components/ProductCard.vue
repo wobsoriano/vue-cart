@@ -2,12 +2,14 @@
 import { useCartStore } from '@/store/cart'
 import type { Product } from '@/store/products'
 import { toCurrency } from '@/shared/utils'
+import { useI18n } from '@/composables/useI18n'
 
-defineProps<{
+const props = defineProps<{
   product: Product
 }>()
 
 const cartStore = useCartStore()
+const { t, translateProduct } = useI18n()
 </script>
 
 <template>
@@ -22,13 +24,13 @@ const cartStore = useCartStore()
     <div class="card-body">
       <h2 class="card-title">
         <router-link class="link link-hover" :to="`/product/${product.id}`">
-          {{ product.title }}
+          {{ translateProduct(product).title }}
         </router-link>
       </h2>
       <p>{{ toCurrency(product.price) }}</p>
       <div class="justify-end card-actions">
         <button class="btn btn-primary" @click="cartStore.add(product.id)">
-          Add to Cart
+          {{ t.addToCart }}
         </button>
       </div>
     </div>

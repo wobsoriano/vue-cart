@@ -2,12 +2,14 @@
 import { useCartStore } from '@/store/cart'
 import type { CartPreview } from '@/store/cart'
 import { toCurrency } from '@/shared/utils'
+import { useI18n } from '@/composables/useI18n'
 
 defineProps<{
   cartProduct: CartPreview
 }>()
 
 const cartStore = useCartStore()
+const { translateProductTitleById } = useI18n()
 </script>
 
 <template>
@@ -22,7 +24,7 @@ const cartStore = useCartStore()
     <div class="card-body">
       <h2 class="card-title">
         <router-link class="link link-hover" :to="`/product/${cartProduct.id}`">
-          {{ cartProduct.title }}
+          {{ translateProductTitleById(cartProduct.id, cartProduct.title) }}
         </router-link>
       </h2>
       <p>{{ toCurrency(cartProduct.cost) }}</p>
