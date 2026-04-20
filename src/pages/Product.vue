@@ -12,7 +12,7 @@ import CartCardSkeleton from '@/components/CartCardSkeleton.vue'
 
 const cartStore = useCartStore()
 const productStore = useProductStore()
-const { t } = useI18n()
+const { t, translateProduct } = useI18n()
 
 const route = useRoute()
 
@@ -35,8 +35,8 @@ const product = computed<Product>(
         >
       </figure>
       <div class="card-body">
-        <h2 class="card-title" v-text="product.title" />
-        <p v-text="product.description" />
+        <h2 class="card-title" v-text="translateProduct(product).title" />
+        <p v-text="translateProduct(product).description" />
         <p class="mt-4 text-lg">
           {{ toCurrency(product.price) }}
         </p>
