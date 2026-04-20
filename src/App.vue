@@ -4,9 +4,11 @@ import Nav from './components/Nav.vue'
 import { usePersistCart } from './composables/usePersistCart'
 import { useCartStore } from './store/cart'
 import { useProductStore } from './store/products'
+import { useI18n } from './composables/useI18n'
 
 const productStore = useProductStore()
 const cartStore = useCartStore()
+const { t } = useI18n()
 
 productStore.fetchAll()
 usePersistCart()
@@ -26,12 +28,12 @@ const count = computed(() => cartStore.count)
       <ul class="p-4 overflow-y-auto menu w-80 bg-base-100 text-base-content">
         <li>
           <router-link to="/">
-            Home
+            {{ t.home }}
           </router-link>
         </li>
         <li>
           <router-link to="/cart">
-            Cart
+            {{ t.cart }}
             <div class="badge ml-2 badge-outline" v-text="count" />
           </router-link>
         </li>

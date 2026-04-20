@@ -6,11 +6,13 @@ import { useCartStore } from '@/store/cart'
 import { useProductStore } from '@/store/products'
 import type { Product } from '@/store/products'
 import { toCurrency } from '@/shared/utils'
+import { useI18n } from '@/composables/useI18n'
 
 import CartCardSkeleton from '@/components/CartCardSkeleton.vue'
 
 const cartStore = useCartStore()
 const productStore = useProductStore()
+const { t } = useI18n()
 
 const route = useRoute()
 
@@ -40,14 +42,14 @@ const product = computed<Product>(
         </p>
         <div class="card-actions">
           <button class="btn btn-primary" @click="cartStore.add(product.id)">
-            Add to Cart
+            {{ t.addToCart }}
           </button>
         </div>
       </div>
     </div>
     <div v-else>
       <h1 class="text-xl text-error">
-        No product found with id {{ route.params.productId }}
+        {{ t.noProductFound }} {{ route.params.productId }}
       </h1>
     </div>
   </div>

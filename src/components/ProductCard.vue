@@ -2,12 +2,14 @@
 import { useCartStore } from '@/store/cart'
 import type { Product } from '@/store/products'
 import { toCurrency } from '@/shared/utils'
+import { useI18n } from '@/composables/useI18n'
 
 defineProps<{
   product: Product
 }>()
 
 const cartStore = useCartStore()
+const { t } = useI18n()
 </script>
 
 <template>
@@ -28,7 +30,7 @@ const cartStore = useCartStore()
       <p>{{ toCurrency(product.price) }}</p>
       <div class="justify-end card-actions">
         <button class="btn btn-primary" @click="cartStore.add(product.id)">
-          Add to Cart
+          {{ t.addToCart }}
         </button>
       </div>
     </div>

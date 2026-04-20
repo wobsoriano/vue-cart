@@ -2,8 +2,10 @@
 import { computed } from 'vue'
 import Search from './Search.vue'
 import { useCartStore } from '@/store/cart'
+import { useI18n } from '@/composables/useI18n'
 
 const cartStore = useCartStore()
+const { t, language } = useI18n()
 
 const count = computed(() => cartStore.count)
 </script>
@@ -19,18 +21,23 @@ const count = computed(() => cartStore.count)
     </div>
     <div class="flex-none px-2 mx-2">
       <span class="text-lg font-bold">
-        Shopping Cart</span>
+        {{ t.shoppingCart }}</span>
     </div>
     <div class="flex-1 px-2 mx-2">
       <div class="items-stretch hidden lg:flex">
         <router-link class="btn btn-ghost btn-sm rounded-btn" to="/">
-          Home
+          {{ t.home }}
         </router-link>
         <router-link class="btn btn-ghost btn-sm rounded-btn" to="/cart">
-          Cart
+          {{ t.cart }}
           <div class="badge ml-2 badge-outline" v-text="count" />
         </router-link>
       </div>
+    </div>
+    <div class="flex-none px-2">
+      <button class="btn btn-ghost btn-sm" @click="language.toggle()">
+        {{ t.languageButton }}
+      </button>
     </div>
     <div class="flex-1 lg:flex-none">
       <Search />

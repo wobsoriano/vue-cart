@@ -5,9 +5,11 @@ import CartCardSkeleton from '../components/CartCardSkeleton.vue'
 import { toCurrency } from '../shared/utils'
 import { useCartStore } from '../store/cart'
 import { useProductStore } from '../store/products'
+import { useI18n } from '@/composables/useI18n'
 
 const cartStore = useCartStore()
 const productStore = useProductStore()
+const { t } = useI18n()
 
 const formattedCart = computed(() => cartStore.formattedCart)
 </script>
@@ -19,7 +21,7 @@ const formattedCart = computed(() => cartStore.formattedCart)
     </div>
     <div v-else-if="!formattedCart.length">
       <h1 class="text-xl">
-        Cart is empty.
+        {{ t.cartIsEmpty }}
       </h1>
     </div>
     <div v-else class="space-y-4">
@@ -29,7 +31,7 @@ const formattedCart = computed(() => cartStore.formattedCart)
         :cart-product="cartProduct"
       />
       <div class="text-right text-2xl md:text-4xl">
-        Total: {{ toCurrency(cartStore.total) }}
+        {{ t.total }}: {{ toCurrency(cartStore.total) }}
       </div>
     </div>
   </div>
